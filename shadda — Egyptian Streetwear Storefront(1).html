@@ -1,0 +1,1420 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>شدة | shadda — Egyptian Streetwear</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans, Space Grotesk, Aref Ruqaa (Arabic Logo) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            beige: {
+              light: '#FAF7F2',
+              DEFAULT: '#F4F0E8',
+              sand: '#E9E2D4',
+              dark: '#DDD3C0',
+            },
+            olive: {
+              deep: '#2B3524',
+              DEFAULT: '#3E4A34',
+              soft: '#536146',
+              muted: '#6B705C',
+            },
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            display: ['"Space Grotesk"', 'sans-serif'],
+            arabic: ['"Aref Ruqaa"', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg: #F4F0E8;
+      --bg-light: #FAF7F2;
+      --surface: #E9E2D4;
+      --olive: #3E4A34;
+      --olive-deep: #2B3524;
+      --muted: #6B705C;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg);
+      color: var(--olive-deep);
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background-color: var(--bg);
+      color: var(--olive-deep);
+      overflow-x: hidden;
+    }
+
+    /* Subtle grain texture for editorial streetwear feel */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.03;
+      background-image: radial-gradient(#2B3524 0.7px, transparent 0.7px);
+      background-size: 14px 14px;
+    }
+
+    /* Arabic Logo gentle float animation */
+    @keyframes logoFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-2.5px); }
+    }
+
+    .logo-float {
+      display: inline-block;
+      animation: logoFloat 4.5s ease-in-out infinite;
+    }
+
+    /* Announcement bar subtle marquee on mobile */
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 24s linear infinite;
+    }
+
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+
+    /* Scroll Reveal Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Sticky Navbar Transition */
+    #navbar {
+      transition: background-color 0.35s ease,
+                  backdrop-filter 0.35s ease,
+                  border-color 0.35s ease,
+                  box-shadow 0.35s ease,
+                  padding 0.35s ease;
+      background-color: transparent;
+      border-bottom: 1px solid transparent;
+    }
+
+    #navbar.scrolled {
+      background-color: rgba(244, 240, 232, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(62, 74, 52, 0.14);
+      box-shadow: 0 8px 30px rgba(43, 53, 36, 0.06);
+    }
+
+    /* Product Card Image Crossfade on Hover */
+    .product-img-wrap {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 4 / 5;
+      background-color: var(--surface);
+    }
+
+    .product-img-wrap .img-primary,
+    .product-img-wrap .img-secondary {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .product-img-wrap .img-secondary {
+      opacity: 0;
+      transform: scale(1.04);
+    }
+
+    .product-card:hover .img-primary {
+      opacity: 0;
+      transform: scale(1.05);
+    }
+
+    .product-card:hover .img-secondary {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .product-card .card-arrow {
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+
+    .product-card:hover .card-arrow {
+      transform: translateX(4px);
+    }
+
+    /* Hero Slider */
+    .hero-slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transform: scale(1.03);
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .hero-slide.active {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* Modal & Drawer Transitions */
+    .modal-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-panel {
+      opacity: 0;
+      transform: translateY(20px) scale(0.97);
+      transition: opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .modal-backdrop.open .modal-panel {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .drawer-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .drawer-panel {
+      transform: translateX(100%);
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .drawer-backdrop.open .drawer-panel {
+      transform: translateX(0);
+    }
+
+    /* Toast notification */
+    #toast {
+      transform: translate(-50%, 24px);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #toast.show {
+      transform: translate(-50%, 0);
+      opacity: 1;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F4F0E8;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #3E4A34;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #2B3524;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-olive selection:text-beige-light">
+
+  <!-- Announcement Bar -->
+  <div class="bg-olive-deep text-beige-light text-[11px] sm:text-xs tracking-[0.18em] uppercase font-medium overflow-hidden py-2.5">
+    <div class="marquee-track">
+      <span class="px-8">WINTER DROP '26 — NOW LIVE &bull; SHIPPING ACROSS EGYPT</span>
+      <span class="px-8">HEAVYWEIGHT 400GSM EGYPTIAN COTTON &bull; LIMITED STOCK</span>
+      <span class="px-8">WINTER DROP '26 — NOW LIVE &bull; SHIPPING ACROSS EGYPT</span>
+      <span class="px-8">HEAVYWEIGHT 400GSM EGYPTIAN COTTON &bull; LIMITED STOCK</span>
+    </div>
+  </div>
+
+  <!-- Sticky Navbar -->
+  <header id="navbar" class="fixed top-[36px] left-0 right-0 z-40 px-4 sm:px-8 lg:px-14 py-4">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      <!-- Brand Logo -->
+      <a href="#top" class="flex items-center gap-2.5 group focus:outline-none">
+        <span class="logo-float font-arabic text-3xl sm:text-4xl font-bold text-olive-deep leading-none select-none">شدة</span>
+        <span class="font-display text-[11px] tracking-[0.28em] uppercase text-olive-muted font-semibold mt-1 group-hover:text-olive-deep transition-colors">shadda</span>
+      </a>
+
+      <!-- Navigation Links -->
+      <nav class="hidden md:flex items-center gap-9 text-sm font-semibold tracking-wide text-olive-deep">
+        <a href="#hoodies" class="hover:text-olive-muted transition-colors">Hoodies</a>
+        <a href="#crewnecks" class="hover:text-olive-muted transition-colors">Crewnecks</a>
+        <a href="#story" class="hover:text-olive-muted transition-colors">Story</a>
+      </nav>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-3">
+        <!-- Mobile Menu Toggle -->
+        <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-full hover:bg-olive/10 text-olive-deep transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 17h16" />
+          </svg>
+        </button>
+
+        <!-- Cart Button -->
+        <button
+          id="open-cart-btn"
+          class="relative flex items-center gap-2 px-4 py-2.5 rounded-full bg-olive-deep text-beige-light text-xs font-bold tracking-wider uppercase hover:bg-olive transition-all shadow-md shadow-olive-deep/15 active:scale-95"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+          </svg>
+          <span class="hidden sm:inline">Cart</span>
+          <span id="cart-badge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-beige-light text-olive-deep text-[10px] font-extrabold">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Nav -->
+    <div id="mobile-nav" class="hidden md:hidden mt-3 mx-auto max-w-7xl rounded-2xl bg-beige-light/95 backdrop-blur-md border border-olive/15 p-4 shadow-lg">
+      <div class="flex flex-col gap-3 text-sm font-semibold text-olive-deep">
+        <a href="#hoodies" class="px-3 py-2 rounded-xl hover:bg-beige-sand transition-colors mobile-link">Oversized Hoodies</a>
+        <a href="#crewnecks" class="px-3 py-2 rounded-xl hover:bg-beige-sand transition-colors mobile-link">Crewneck Sweatshirts</a>
+        <a href="#story" class="px-3 py-2 rounded-xl hover:bg-beige-sand transition-colors mobile-link">Brand Story</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="top" class="pt-[78px] sm:pt-[86px]">
+
+    <!-- Split Screen Hero Section -->
+    <section class="relative min-h-[calc(100vh-114px)] max-w-7xl mx-auto px-4 sm:px-8 lg:px-14 py-8 lg:py-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+      <!-- Left: Editorial Copy & CTAs -->
+      <div class="lg:col-span-6 space-y-6 reveal visible">
+        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-beige-sand border border-olive/15 text-olive-deep text-[11px] font-bold tracking-[0.2em] uppercase">
+          <span class="w-2 h-2 rounded-full bg-olive animate-pulse"></span>
+          Winter Collection '26
+        </div>
+
+        <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl xl:text-[4.25rem] font-bold leading-[1.03] tracking-tight text-olive-deep">
+          HEAVYWEIGHT<br />
+          <span class="text-olive">EGYPTIAN</span><br />
+          STREETWEAR.
+        </h1>
+
+        <p class="max-w-md text-olive-muted text-base sm:text-lg leading-relaxed">
+          Built for Cairo nights and cold mornings. Crafted in <strong class="text-olive-deep font-semibold">400gsm brushed cotton</strong> with relaxed boxy silhouettes designed to last.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-4 pt-2">
+          <a
+            href="#hoodies"
+            class="inline-flex items-center gap-2.5 px-7 py-4 rounded-full bg-olive-deep text-beige-light text-sm font-bold tracking-wider uppercase hover:bg-olive transition-all shadow-lg shadow-olive-deep/20 hover:-translate-y-0.5"
+          >
+            Explore Drop
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+            </svg>
+          </a>
+          <a
+            href="#story"
+            class="inline-flex items-center gap-2 px-5 py-4 rounded-full text-sm font-bold tracking-wider uppercase text-olive-deep border border-olive/25 hover:border-olive-deep hover:bg-beige-sand/60 transition-all"
+          >
+            Our Story
+          </a>
+        </div>
+
+        <!-- Subtle Specs Row -->
+        <div class="grid grid-cols-3 gap-4 pt-6 border-t border-olive/15 max-w-md">
+          <div>
+            <p class="font-display text-xl font-bold text-olive-deep">400<span class="text-xs font-semibold text-olive-muted ml-0.5">gsm</span></p>
+            <p class="text-[11px] uppercase tracking-wider text-olive-muted">Heavy Cotton</p>
+          </div>
+          <div>
+            <p class="font-display text-xl font-bold text-olive-deep">Boxy</p>
+            <p class="text-[11px] uppercase tracking-wider text-olive-muted">Oversized Fit</p>
+          </div>
+          <div>
+            <p class="font-display text-xl font-bold text-olive-deep">EG</p>
+            <p class="text-[11px] uppercase tracking-wider text-olive-muted">Made in Egypt</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Visual Lookbook Slider -->
+      <div class="lg:col-span-6 reveal visible">
+        <div class="relative rounded-[28px] overflow-hidden bg-beige-sand border border-olive/15 shadow-2xl shadow-olive-deep/10 aspect-[4/5] max-h-[650px] w-full">
+          <!-- Slide 1 -->
+          <div class="hero-slide active" id="hero-slide-0"></div>
+          <!-- Slide 2 -->
+          <div class="hero-slide" id="hero-slide-1"></div>
+          <!-- Slide 3 -->
+          <div class="hero-slide" id="hero-slide-2"></div>
+
+          <!-- Top Corner Arabic Stamp -->
+          <div class="absolute top-5 left-5 px-4 py-2 rounded-2xl bg-beige-light/85 backdrop-blur-md border border-olive/15 shadow-sm">
+            <span class="font-arabic text-2xl text-olive-deep font-bold leading-none">شدة</span>
+          </div>
+
+          <!-- Floating Badge Bottom -->
+          <div class="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-4">
+            <div class="px-4 py-3 rounded-2xl bg-olive-deep/90 backdrop-blur-md text-beige-light shadow-lg">
+              <p class="text-[10px] uppercase tracking-[0.2em] text-beige-sand/80 font-semibold">Featured Drop</p>
+              <p id="hero-caption" class="font-display text-sm sm:text-base font-bold mt-0.5">Shadda Olive Heavy Hoodie</p>
+            </div>
+            <!-- Slider Dots -->
+            <div class="flex items-center gap-2 px-3 py-2 rounded-full bg-beige-light/80 backdrop-blur-md border border-olive/15">
+              <button class="hero-dot w-6 h-2 rounded-full bg-olive-deep transition-all" data-slide="0" aria-label="Slide 1"></button>
+              <button class="hero-dot w-2 h-2 rounded-full bg-olive/35 transition-all" data-slide="1" aria-label="Slide 2"></button>
+              <button class="hero-dot w-2 h-2 rounded-full bg-olive/35 transition-all" data-slide="2" aria-label="Slide 3"></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Oversized Hoodies Section -->
+    <section id="hoodies" class="max-w-7xl mx-auto px-4 sm:px-8 lg:px-14 py-20 lg:py-24 border-t border-olive/12">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12 reveal">
+        <div>
+          <p class="text-[11px] font-bold uppercase tracking-[0.25em] text-olive-muted mb-2">Collection 01</p>
+          <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-olive-deep tracking-tight">Oversized Hoodies</h2>
+        </div>
+        <p class="text-sm text-olive-muted max-w-xs">
+          Hover to view alternate angle. Click any piece for sizing, colors &amp; pricing.
+        </p>
+      </div>
+
+      <div id="hoodies-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-7">
+        <!-- Rendered by JS (ONLY Image + Name outside) -->
+      </div>
+    </section>
+
+    <!-- Crewneck Sweatshirts Section -->
+    <section id="crewnecks" class="max-w-7xl mx-auto px-4 sm:px-8 lg:px-14 py-20 lg:py-24 border-t border-olive/12">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12 reveal">
+        <div>
+          <p class="text-[11px] font-bold uppercase tracking-[0.25em] text-olive-muted mb-2">Collection 02</p>
+          <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-olive-deep tracking-tight">Crewneck Sweatshirts</h2>
+        </div>
+        <p class="text-sm text-olive-muted max-w-xs">
+          Structured rib cuffs, dropped shoulders, zero compromise on warmth.
+        </p>
+      </div>
+
+      <div id="crewnecks-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-7">
+        <!-- Rendered by JS (ONLY Image + Name outside) -->
+      </div>
+    </section>
+
+    <!-- Brand Story Section -->
+    <section id="story" class="bg-beige-sand/70 border-y border-olive/12 py-20 lg:py-28">
+      <div class="max-w-7xl mx-auto px-4 sm:px-8 lg:px-14 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-5 reveal">
+          <div class="relative rounded-[28px] bg-olive-deep text-beige-light p-10 sm:p-14 overflow-hidden shadow-xl">
+            <div class="absolute -right-8 -bottom-8 opacity-10 font-arabic text-[12rem] leading-none select-none">شدة</div>
+            <p class="text-[11px] uppercase tracking-[0.26em] text-beige-sand/75 font-semibold mb-6">The Identity</p>
+            <p class="font-arabic text-6xl sm:text-7xl font-bold mb-4">شدة</p>
+            <p class="font-display text-sm uppercase tracking-[0.3em] text-beige-sand/85 mb-8">shadda &bull; Cairo, Egypt</p>
+            <p class="text-sm leading-relaxed text-beige-sand/90 relative z-10">
+              In Arabic, <em class="text-beige-light font-semibold">shadda</em> represents emphasis and strength. Every garment we cut carries that same weight — dense fabric, clean stitching, and quiet confidence.
+            </p>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 space-y-6 reveal">
+          <p class="text-[11px] font-bold uppercase tracking-[0.25em] text-olive-muted">About The Brand</p>
+          <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-olive-deep leading-tight">
+            Built for winter comfort.<br />Cut for everyday movement.
+          </h2>
+          <p class="text-olive-muted text-base sm:text-lg leading-relaxed max-w-2xl">
+            Started in Egypt with a single obsession: finding an oversized hoodie that actually holds its shape after every wash. We source heavyweight 400gsm brushed Egyptian cotton, dye it in earthy olive and warm beige tones, and produce in small seasonal drops.
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4">
+            <div class="p-5 rounded-2xl bg-beige-light border border-olive/12">
+              <p class="font-display font-bold text-olive-deep text-lg">01. Fabric</p>
+              <p class="text-xs text-olive-muted mt-1.5 leading-relaxed">400gsm brushed fleece spun from Egyptian cotton.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-beige-light border border-olive/12">
+              <p class="font-display font-bold text-olive-deep text-lg">02. Cut</p>
+              <p class="text-xs text-olive-muted mt-1.5 leading-relaxed">Engineered boxy drop-shoulder silhouette.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-beige-light border border-olive/12">
+              <p class="font-display font-bold text-olive-deep text-lg">03. Drop</p>
+              <p class="text-xs text-olive-muted mt-1.5 leading-relaxed">Fast delivery across all Egyptian governorates.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-olive-deep text-beige-light pt-16 pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 lg:px-14">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-beige-light/12">
+        <!-- Brand Column -->
+        <div class="md:col-span-5 space-y-4">
+          <div class="flex items-center gap-3">
+            <span class="font-arabic text-5xl font-bold leading-none">شدة</span>
+            <span class="font-display text-xs tracking-[0.28em] uppercase text-beige-sand/75 mt-2">shadda</span>
+          </div>
+          <p class="text-sm text-beige-sand/75 max-w-sm leading-relaxed">
+            Heavyweight Egyptian streetwear. Oversized hoodies and structured crewnecks crafted in earthy olive &amp; warm sand tones.
+          </p>
+        </div>
+
+        <!-- Navigation -->
+        <div class="md:col-span-3 space-y-3">
+          <h4 class="font-display text-xs uppercase tracking-[0.22em] text-beige-sand/60 font-bold">Navigate</h4>
+          <ul class="space-y-2.5 text-sm text-beige-sand/90">
+            <li><a href="#top" class="hover:text-white transition-colors">Home</a></li>
+            <li><a href="#hoodies" class="hover:text-white transition-colors">Oversized Hoodies</a></li>
+            <li><a href="#crewnecks" class="hover:text-white transition-colors">Crewneck Sweatshirts</a></li>
+            <li><a href="#story" class="hover:text-white transition-colors">Brand Story</a></li>
+          </ul>
+        </div>
+
+        <!-- Social Links -->
+        <div class="md:col-span-4 space-y-3">
+          <h4 class="font-display text-xs uppercase tracking-[0.22em] text-beige-sand/60 font-bold">Connect</h4>
+          <div class="flex flex-col gap-3 text-sm">
+            <a
+              href="https://www.tiktok.com/@shadda.eg"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-3 px-4 py-3 rounded-2xl bg-beige-light/5 border border-beige-light/10 hover:bg-beige-light/10 transition-colors w-fit"
+            >
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z" />
+              </svg>
+              <span>TikTok — <strong>@shadda.eg</strong></span>
+            </a>
+            <a
+              href="https://www.facebook.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-3 px-4 py-3 rounded-2xl bg-beige-light/5 border border-beige-light/10 hover:bg-beige-light/10 transition-colors w-fit"
+            >
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                <path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.23.2 2.23.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z" />
+              </svg>
+              <span>Facebook — <strong>shadda</strong></span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Bar -->
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-beige-sand/70">
+        <p>&copy; 2026 شدة (shadda). All rights reserved.</p>
+        <p>Designed &amp; Built by <strong class="text-beige-light font-semibold">Omar Dwidar</strong></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Product Detail Popup Modal -->
+  <div id="product-modal" class="modal-backdrop fixed inset-0 z-50 bg-olive-deep/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="modal-panel relative w-full max-w-4xl bg-beige-light rounded-[28px] overflow-hidden shadow-2xl border border-olive/15 grid grid-cols-1 md:grid-cols-2 max-h-[92vh] overflow-y-auto">
+      <!-- Close Button -->
+      <button id="close-modal-btn" aria-label="Close" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-beige-light/90 border border-olive/15 flex items-center justify-center text-olive-deep hover:bg-olive-deep hover:text-beige-light transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <!-- Left: Image Preview with Angle Toggle -->
+      <div class="relative bg-beige-sand aspect-[4/5] md:aspect-auto md:min-h-[480px]">
+        <div id="modal-image" class="w-full h-full"></div>
+        <div class="absolute bottom-4 left-4 flex gap-2">
+          <button id="modal-view-front" class="px-3.5 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-olive-deep text-beige-light transition-all">Front</button>
+          <button id="modal-view-back" class="px-3.5 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-beige-light/85 text-olive-deep border border-olive/15 transition-all">Back</button>
+        </div>
+      </div>
+
+      <!-- Right: Details & Selectors -->
+      <div class="p-6 sm:p-8 flex flex-col justify-between gap-6">
+        <div class="space-y-5">
+          <div>
+            <p id="modal-category" class="text-[11px] font-bold uppercase tracking-[0.22em] text-olive-muted mb-1.5">Oversized Hoodie</p>
+            <h3 id="modal-name" class="font-display text-2xl sm:text-3xl font-bold text-olive-deep leading-tight">Product Name</h3>
+            <p id="modal-price" class="font-display text-xl font-bold text-olive mt-2">1,150 EGP</p>
+          </div>
+
+          <p id="modal-desc" class="text-sm text-olive-muted leading-relaxed">
+            Heavyweight 400gsm Egyptian Cotton with brushed fleece interior, double-lined hood, and relaxed boxy drop-shoulder fit.
+          </p>
+
+          <!-- Color Selector -->
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-olive-deep">Color</span>
+              <span id="selected-color-label" class="text-xs text-olive-muted font-medium">Olive</span>
+            </div>
+            <div id="modal-colors" class="flex items-center gap-3"></div>
+          </div>
+
+          <!-- Size Selector -->
+          <div>
+            <span class="block text-xs font-bold uppercase tracking-wider text-olive-deep mb-2">Size</span>
+            <div id="modal-sizes" class="grid grid-cols-5 gap-2"></div>
+          </div>
+
+          <!-- Quantity -->
+          <div class="flex items-center justify-between pt-1">
+            <span class="text-xs font-bold uppercase tracking-wider text-olive-deep">Quantity</span>
+            <div class="flex items-center gap-3 bg-beige-sand rounded-full px-2 py-1 border border-olive/15">
+              <button id="modal-qty-minus" class="w-8 h-8 rounded-full flex items-center justify-center font-bold text-olive-deep hover:bg-beige-dark transition-colors">−</button>
+              <span id="modal-qty-value" class="w-6 text-center text-sm font-bold text-olive-deep">1</span>
+              <button id="modal-qty-plus" class="w-8 h-8 rounded-full flex items-center justify-center font-bold text-olive-deep hover:bg-beige-dark transition-colors">+</button>
+            </div>
+          </div>
+        </div>
+
+        <button
+          id="modal-add-to-cart"
+          class="w-full py-4 rounded-full bg-olive-deep text-beige-light text-sm font-bold uppercase tracking-wider hover:bg-olive transition-all shadow-lg shadow-olive-deep/20 active:scale-[0.98]"
+        >
+          Add to Cart
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide-Over Cart & In-Site Checkout Drawer -->
+  <div id="cart-drawer" class="drawer-backdrop fixed inset-0 z-50 bg-olive-deep/55 backdrop-blur-sm flex justify-end">
+    <div class="drawer-panel w-full max-w-md bg-beige-light h-full shadow-2xl flex flex-col">
+      <!-- Drawer Header -->
+      <div class="px-6 py-5 border-b border-olive/12 flex items-center justify-between bg-beige">
+        <div class="flex items-center gap-2.5">
+          <h3 id="drawer-title" class="font-display text-lg font-bold text-olive-deep">Your Cart</h3>
+          <span id="drawer-count" class="text-xs font-bold px-2 py-0.5 rounded-full bg-olive-deep text-beige-light">0</span>
+        </div>
+        <button id="close-cart-btn" aria-label="Close Cart" class="w-9 h-9 rounded-full hover:bg-olive/10 flex items-center justify-center text-olive-deep transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- STEP 1: Cart Items View -->
+      <div id="cart-view" class="flex-1 flex flex-col overflow-hidden">
+        <div id="cart-items-list" class="flex-1 overflow-y-auto px-6 py-5 space-y-4">
+          <!-- Rendered by JS -->
+        </div>
+
+        <div id="cart-summary" class="px-6 py-5 border-t border-olive/12 bg-beige space-y-4">
+          <div class="space-y-2 text-sm">
+            <div class="flex justify-between text-olive-muted">
+              <span>Subtotal</span>
+              <span id="cart-subtotal" class="font-semibold text-olive-deep">0 EGP</span>
+            </div>
+            <div class="flex justify-between text-olive-muted">
+              <span>Shipping (Across Egypt)</span>
+              <span id="cart-shipping" class="font-semibold text-olive-deep">70 EGP</span>
+            </div>
+            <div class="flex justify-between text-base font-bold text-olive-deep pt-2 border-t border-olive/12">
+              <span>Total</span>
+              <span id="cart-total">70 EGP</span>
+            </div>
+          </div>
+
+          <button
+            id="proceed-checkout-btn"
+            class="w-full py-4 rounded-full bg-olive-deep text-beige-light text-sm font-bold uppercase tracking-wider hover:bg-olive transition-all disabled:opacity-40 disabled:cursor-not-allowed"
+          >
+            Proceed to Checkout
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP 2: In-Site Checkout Form View -->
+      <div id="checkout-view" class="hidden flex-1 flex flex-col overflow-hidden">
+        <form id="checkout-form" class="flex-1 overflow-y-auto px-6 py-5 space-y-4">
+          <button type="button" id="back-to-cart-btn" class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-olive-muted hover:text-olive-deep mb-1">
+            ← Back to Cart
+          </button>
+
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-olive-deep mb-1.5">Full Name</label>
+            <input type="text" id="chk-name" required placeholder="e.g. Omar Dwidar" class="w-full px-4 py-3 rounded-xl bg-beige border border-olive/20 text-sm text-olive-deep focus:outline-none focus:border-olive-deep" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-olive-deep mb-1.5">Phone Number</label>
+            <input type="tel" id="chk-phone" required placeholder="010XXXXXXXX" class="w-full px-4 py-3 rounded-xl bg-beige border border-olive/20 text-sm text-olive-deep focus:outline-none focus:border-olive-deep" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-olive-deep mb-1.5">Governorate</label>
+            <select id="chk-gov" required class="w-full px-4 py-3 rounded-xl bg-beige border border-olive/20 text-sm text-olive-deep focus:outline-none focus:border-olive-deep">
+              <option value="">Select Governorate</option>
+              <option value="Cairo">Cairo</option>
+              <option value="Giza">Giza</option>
+              <option value="Alexandria">Alexandria</option>
+              <option value="Mansoura">Dakahlia / Mansoura</option>
+              <option value="Tanta">Gharbia / Tanta</option>
+              <option value="Zagazig">Sharqia / Zagazig</option>
+              <option value="Port Said">Port Said</option>
+              <option value="Ismailia">Ismailia</option>
+              <option value="Suez">Suez</option>
+              <option value="Other">Other Governorate</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-olive-deep mb-1.5">Street Address</label>
+            <textarea id="chk-address" rows="2" required placeholder="Building, floor, apartment, landmark..." class="w-full px-4 py-3 rounded-xl bg-beige border border-olive/20 text-sm text-olive-deep focus:outline-none focus:border-olive-deep resize-none"></textarea>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-olive-deep mb-2">Payment Method</label>
+            <div class="space-y-2">
+              <label class="flex items-center gap-3 p-3.5 rounded-xl bg-beige border border-olive/20 cursor-pointer hover:border-olive-deep transition-colors">
+                <input type="radio" name="payment" value="Cash on Delivery" checked class="accent-[#2B3524]" />
+                <span class="text-sm font-semibold text-olive-deep">Cash on Delivery</span>
+              </label>
+              <label class="flex items-center gap-3 p-3.5 rounded-xl bg-beige border border-olive/20 cursor-pointer hover:border-olive-deep transition-colors">
+                <input type="radio" name="payment" value="Instapay" class="accent-[#2B3524]" />
+                <span class="text-sm font-semibold text-olive-deep">Instapay</span>
+              </label>
+              <label class="flex items-center gap-3 p-3.5 rounded-xl bg-beige border border-olive/20 cursor-pointer hover:border-olive-deep transition-colors">
+                <input type="radio" name="payment" value="Prepaid Card" class="accent-[#2B3524]" />
+                <span class="text-sm font-semibold text-olive-deep">Prepaid Card</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="pt-3">
+            <div class="flex justify-between text-sm font-bold text-olive-deep mb-3 px-1">
+              <span>Order Total (incl. shipping)</span>
+              <span id="checkout-total">0 EGP</span>
+            </div>
+            <button
+              type="submit"
+              class="w-full py-4 rounded-full bg-olive-deep text-beige-light text-sm font-bold uppercase tracking-wider hover:bg-olive transition-all shadow-lg"
+            >
+              Confirm Order
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- STEP 3: Order Confirmation View -->
+      <div id="confirmation-view" class="hidden flex-1 flex flex-col items-center justify-center px-8 text-center space-y-5">
+        <div class="w-16 h-16 rounded-full bg-olive-deep text-beige-light flex items-center justify-center shadow-lg">
+          <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+        </div>
+        <div>
+          <p class="text-xs font-bold uppercase tracking-[0.22em] text-olive-muted mb-1">Order Confirmed</p>
+          <h4 class="font-display text-2xl font-bold text-olive-deep">Thank you for shopping <span class="font-arabic">شدة</span></h4>
+          <p id="confirm-order-id" class="font-display text-lg font-bold text-olive mt-2">#SHD-4821</p>
+        </div>
+        <p id="confirm-summary" class="text-sm text-olive-muted leading-relaxed">
+          Your order has been received. Our team will reach out shortly to confirm delivery.
+        </p>
+        <button
+          id="continue-shopping-btn"
+          class="mt-2 px-8 py-3.5 rounded-full bg-olive-deep text-beige-light text-xs font-bold uppercase tracking-wider hover:bg-olive transition-all"
+        >
+          Continue Shopping
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 left-1/2 z-[60] px-5 py-3 rounded-full bg-olive-deep text-beige-light text-xs font-bold tracking-wider uppercase shadow-xl flex items-center gap-2">
+    <span class="w-2 h-2 rounded-full bg-beige-sand"></span>
+    <span id="toast-msg">Added to cart</span>
+  </div>
+
+  <script>
+    // =========================================================================
+    // Inline Editorial SVG Garment Artwork Generator (No External Image Failures)
+    // =========================================================================
+    function createGarmentSVG({ type = 'hoodie', view = 'front', color = '#3E4A34', bg = '#E9E2D4', label = 'SHADDA' }) {
+      const isDark = ['#2B3524', '#3E4A34', '#262626'].includes(color.toUpperCase());
+      const accent = isDark ? 'rgba(244,240,232,0.75)' : 'rgba(43,53,36,0.75)';
+      const seam = isDark ? 'rgba(255,255,255,0.14)' : 'rgba(0,0,0,0.12)';
+      const shadow = isDark ? 'rgba(0,0,0,0.28)' : 'rgba(43,53,36,0.10)';
+
+      if (type === 'hoodie') {
+        const frontDetails = `
+          <path d="M168 122 Q200 156 232 122" fill="none" stroke="${seam}" stroke-width="2.5"/>
+          <line x1="184" y1="145" x2="184" y2="215" stroke="${accent}" stroke-width="2.2" stroke-linecap="round"/>
+          <line x1="216" y1="145" x2="216" y2="215" stroke="${accent}" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M148 265 L252 265 L264 328 L136 328 Z" fill="${shadow}" stroke="${seam}" stroke-width="1.5"/>
+          <text x="200" y="218" text-anchor="middle" font-family="Aref Ruqaa, serif" font-size="30" fill="${accent}" opacity="0.9">شدة</text>
+          <text x="200" y="236" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="9" letter-spacing="3.5" fill="${accent}" opacity="0.7">${label}</text>
+        `;
+        const backDetails = `
+          <path d="M162 120 Q200 165 238 120 Q228 96 200 94 Q172 96 162 120 Z" fill="${shadow}" stroke="${seam}" stroke-width="1.5"/>
+          <text x="200" y="220" text-anchor="middle" font-family="Aref Ruqaa, serif" font-size="56" fill="${accent}" opacity="0.88">شدة</text>
+          <text x="200" y="248" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="10" letter-spacing="4" fill="${accent}" opacity="0.65">HEAVYWEIGHT • 400GSM</text>
+          <text x="200" y="266" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="8.5" letter-spacing="3" fill="${accent}" opacity="0.5">CAIRO, EGYPT</text>
+        `;
+        return `
+          <svg viewBox="0 0 400 500" class="w-full h-full block" xmlns="http://www.w3.org/2000/svg">
+            <rect width="400" height="500" fill="${bg}"/>
+            <circle cx="200" cy="250" r="155" fill="${isDark ? 'rgba(62,74,52,0.08)' : 'rgba(62,74,52,0.06)'}"/>
+            <ellipse cx="200" cy="430" rx="108" ry="14" fill="rgba(43,53,36,0.10)"/>
+            <!-- Hoodie Silhouette -->
+            <path d="M148 118 Q200 72 252 118 L312 152 L352 276 L312 292 L286 205 L286 382 Q200 394 114 382 L114 205 L88 292 L48 276 L88 152 Z" fill="${color}" stroke="${seam}" stroke-width="2"/>
+            <!-- Ribbed Hem & Cuffs -->
+            <rect x="114" y="366" width="172" height="18" rx="4" fill="${shadow}"/>
+            <rect x="48" y="264" width="42" height="14" rx="4" transform="rotate(-18 69 271)" fill="${shadow}"/>
+            <rect x="310" y="264" width="42" height="14" rx="4" transform="rotate(18 331 271)" fill="${shadow}"/>
+            <!-- Center Details -->
+            ${view === 'front' ? frontDetails : backDetails}
+            <!-- Subtle Angle Tag -->
+            <text x="200" y="468" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="9" letter-spacing="3" fill="#6B705C" opacity="0.65">${view === 'front' ? 'FRONT VIEW' : 'BACK VIEW'}</text>
+          </svg>
+        `;
+      } else {
+        const frontDetails = `
+          <path d="M162 124 Q200 156 238 124 Q228 112 200 112 Q172 112 162 124 Z" fill="${shadow}" stroke="${seam}" stroke-width="2"/>
+          <path d="M192 146 L200 162 L208 146" fill="none" stroke="${seam}" stroke-width="1.8"/>
+          <text x="200" y="226" text-anchor="middle" font-family="Aref Ruqaa, serif" font-size="32" fill="${accent}" opacity="0.9">شدة</text>
+          <text x="200" y="246" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="9" letter-spacing="3.5" fill="${accent}" opacity="0.68">${label}</text>
+        `;
+        const backDetails = `
+          <path d="M162 122 Q200 138 238 122" fill="none" stroke="${seam}" stroke-width="2.5"/>
+          <text x="200" y="224" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="22" font-weight="700" letter-spacing="4" fill="${accent}" opacity="0.88">SHADDA</text>
+          <text x="200" y="246" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="9" letter-spacing="3.5" fill="${accent}" opacity="0.6">EST. CAIRO &bull; 400GSM</text>
+        `;
+        return `
+          <svg viewBox="0 0 400 500" class="w-full h-full block" xmlns="http://www.w3.org/2000/svg">
+            <rect width="400" height="500" fill="${bg}"/>
+            <circle cx="200" cy="250" r="150" fill="rgba(62,74,52,0.06)"/>
+            <ellipse cx="200" cy="428" rx="105" ry="13" fill="rgba(43,53,36,0.09)"/>
+            <!-- Crewneck Silhouette -->
+            <path d="M160 122 Q200 108 240 122 L310 150 L350 282 L310 296 L284 206 L284 378 Q200 390 116 378 L116 206 L90 296 L50 282 L90 150 Z" fill="${color}" stroke="${seam}" stroke-width="2"/>
+            <!-- Ribbed Hem & Cuffs -->
+            <rect x="116" y="362" width="168" height="18" rx="4" fill="${shadow}"/>
+            <rect x="50" y="270" width="42" height="14" rx="4" transform="rotate(-18 71 277)" fill="${shadow}"/>
+            <rect x="308" y="270" width="42" height="14" rx="4" transform="rotate(18 329 277)" fill="${shadow}"/>
+            <!-- Center Details -->
+            ${view === 'front' ? frontDetails : backDetails}
+            <text x="200" y="468" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="9" letter-spacing="3" fill="#6B705C" opacity="0.65">${view === 'front' ? 'FRONT VIEW' : 'BACK VIEW'}</text>
+          </svg>
+        `;
+      }
+    }
+
+    // =========================================================================
+    // Product Catalog Data
+    // =========================================================================
+    const COLOR_SWATCHES = [
+      { name: 'Olive', hex: '#3E4A34' },
+      { name: 'Sand Beige', hex: '#CFC3AC' },
+      { name: 'Charcoal', hex: '#262626' },
+      { name: 'Off-White', hex: '#EAE5DC' },
+    ];
+
+    const SIZES = ['S', 'M', 'L', 'XL', 'XXL'];
+    const SHIPPING_FEE = 70;
+
+    const PRODUCTS = [
+      // Oversized Hoodies
+      {
+        id: 'hd-01',
+        category: 'hoodies',
+        categoryLabel: 'Oversized Hoodie',
+        name: 'Shadda Olive Boxy Hoodie',
+        price: 1150,
+        defaultColor: '#3E4A34',
+        defaultColorName: 'Olive',
+        bg: '#E9E2D4',
+        label: 'WINTER DROP 01',
+        desc: 'Heavyweight 400gsm Egyptian Cotton with brushed fleece interior, double-lined hood, and relaxed boxy drop-shoulder fit.',
+      },
+      {
+        id: 'hd-02',
+        category: 'hoodies',
+        categoryLabel: 'Oversized Hoodie',
+        name: 'Sand Drift Heavy Hoodie',
+        price: 1150,
+        defaultColor: '#CFC3AC',
+        defaultColorName: 'Sand Beige',
+        bg: '#E3DAC8',
+        label: 'ESSENTIAL SERIES',
+        desc: 'Warm sand-dyed heavyweight cotton fleece engineered for structured drape and effortless winter layering.',
+      },
+      {
+        id: 'hd-03',
+        category: 'hoodies',
+        categoryLabel: 'Oversized Hoodie',
+        name: 'Charcoal Cairo Hoodie',
+        price: 1200,
+        defaultColor: '#262626',
+        defaultColorName: 'Charcoal',
+        bg: '#E9E2D4',
+        label: 'MIDNIGHT EDIT',
+        desc: 'Washed charcoal finish with tonal embroidered Arabic script on the chest and oversized back graphic.',
+      },
+      {
+        id: 'hd-04',
+        category: 'hoodies',
+        categoryLabel: 'Oversized Hoodie',
+        name: 'Forest Deep Pullover',
+        price: 1250,
+        defaultColor: '#2B3524',
+        defaultColorName: 'Olive',
+        bg: '#E5DEC9',
+        label: 'LIMITED RUN',
+        desc: 'Our thickest winter pullover in deep mossy olive with reinforced kangaroo pocket and heavy ribbed cuffs.',
+      },
+      // Crewneck Sweatshirts
+      {
+        id: 'cr-01',
+        category: 'crewnecks',
+        categoryLabel: 'Crewneck Sweatshirt',
+        name: 'Shadda Moss Crewneck',
+        price: 950,
+        defaultColor: '#3E4A34',
+        defaultColorName: 'Olive',
+        bg: '#E9E2D4',
+        label: 'CORE CREW',
+        desc: 'Structured 400gsm brushed cotton crewneck with vintage collar V-stitch and relaxed dropped shoulders.',
+      },
+      {
+        id: 'cr-02',
+        category: 'crewnecks',
+        categoryLabel: 'Crewneck Sweatshirt',
+        name: 'Warm Off-White Crew',
+        price: 950,
+        defaultColor: '#EAE5DC',
+        defaultColorName: 'Off-White',
+        bg: '#DDD4C3',
+        label: 'MINIMAL LINE',
+        desc: 'Crisp off-white heavyweight sweatshirt crafted to pair seamlessly with cargos, denim, or relaxed joggers.',
+      },
+      {
+        id: 'cr-03',
+        category: 'crewnecks',
+        categoryLabel: 'Crewneck Sweatshirt',
+        name: 'Washed Charcoal Crewneck',
+        price: 990,
+        defaultColor: '#262626',
+        defaultColorName: 'Charcoal',
+        bg: '#E9E2D4',
+        label: 'STREET CLASSIC',
+        desc: 'Boxy charcoal crewneck featuring understated front calligraphy and bold back branding.',
+      },
+      {
+        id: 'cr-04',
+        category: 'crewnecks',
+        categoryLabel: 'Crewneck Sweatshirt',
+        name: 'Desert Sand Sweatshirt',
+        price: 990,
+        defaultColor: '#CFC3AC',
+        defaultColorName: 'Sand Beige',
+        bg: '#E3DAC8',
+        label: 'WINTER DROP 02',
+        desc: 'Earthy desert sand tone in plush 400gsm Egyptian cotton with high-recovery ribbed hem and cuffs.',
+      },
+    ];
+
+    // =========================================================================
+    // Initialize Hero Slider Artwork
+    // =========================================================================
+    const HERO_SLIDES = [
+      { type: 'hoodie', view: 'front', color: '#3E4A34', bg: '#E3DAC8', label: 'WINTER DROP 26', caption: 'Shadda Olive Heavy Hoodie' },
+      { type: 'crewneck', view: 'front', color: '#CFC3AC', bg: '#DDD3C0', label: '400GSM FLEECE', caption: 'Desert Sand Crewneck' },
+      { type: 'hoodie', view: 'back', color: '#2B3524', bg: '#E9E2D4', label: 'CAIRO EDITION', caption: 'Forest Deep Pullover — Back' },
+    ];
+
+    HERO_SLIDES.forEach((s, idx) => {
+      const el = document.getElementById(`hero-slide-${idx}`);
+      if (el) el.innerHTML = createGarmentSVG(s);
+    });
+
+    let currentSlide = 0;
+    const heroCaption = document.getElementById('hero-caption');
+    const heroDots = document.querySelectorAll('.hero-dot');
+
+    function setHeroSlide(index) {
+      document.querySelectorAll('.hero-slide').forEach((el, i) => {
+        el.classList.toggle('active', i === index);
+      });
+      heroDots.forEach((dot, i) => {
+        dot.classList.toggle('w-6', i === index);
+        dot.classList.toggle('bg-olive-deep', i === index);
+        dot.classList.toggle('w-2', i !== index);
+        dot.classList.toggle('bg-olive/35', i !== index);
+      });
+      heroCaption.textContent = HERO_SLIDES[index].caption;
+      currentSlide = index;
+    }
+
+    heroDots.forEach(dot => {
+      dot.addEventListener('click', () => setHeroSlide(Number(dot.dataset.slide)));
+    });
+
+    setInterval(() => {
+      setHeroSlide((currentSlide + 1) % HERO_SLIDES.length);
+    }, 4500);
+
+    // =========================================================================
+    // Render Product Grids (STRICTLY Image + Product Name ONLY outside)
+    // =========================================================================
+    function renderProductCard(product) {
+      const type = product.category === 'hoodies' ? 'hoodie' : 'crewneck';
+      const frontSVG = createGarmentSVG({ type, view: 'front', color: product.defaultColor, bg: product.bg, label: product.label });
+      const backSVG = createGarmentSVG({ type, view: 'back', color: product.defaultColor, bg: product.bg, label: product.label });
+
+      return `
+        <button
+          type="button"
+          data-product-id="${product.id}"
+          class="product-card group text-left w-full focus:outline-none reveal"
+        >
+          <div class="product-img-wrap rounded-2xl border border-olive/12 shadow-sm group-hover:shadow-xl group-hover:shadow-olive-deep/10 transition-shadow duration-300">
+            <div class="img-primary">${frontSVG}</div>
+            <div class="img-secondary">${backSVG}</div>
+          </div>
+          <div class="mt-3.5 px-1 flex items-center justify-between gap-2">
+            <h3 class="font-display text-sm sm:text-base font-bold text-olive-deep group-hover:text-olive transition-colors truncate">${product.name}</h3>
+            <span class="card-arrow text-olive-muted group-hover:text-olive-deep shrink-0" aria-hidden="true">→</span>
+          </div>
+        </button>
+      `;
+    }
+
+    document.getElementById('hoodies-grid').innerHTML = PRODUCTS.filter(p => p.category === 'hoodies').map(renderProductCard).join('');
+    document.getElementById('crewnecks-grid').innerHTML = PRODUCTS.filter(p => p.category === 'crewnecks').map(renderProductCard).join('');
+
+    // =========================================================================
+    // Navbar Scroll Effect & Mobile Menu
+    // =========================================================================
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 40) {
+        navbar.classList.add('scrolled');
+        navbar.style.top = '0px';
+      } else {
+        navbar.classList.remove('scrolled');
+        navbar.style.top = '36px';
+      }
+    });
+
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileNav = document.getElementById('mobile-nav');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileNav.classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => mobileNav.classList.add('hidden'));
+    });
+
+    // =========================================================================
+    // Scroll Reveal Observer
+    // =========================================================================
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // =========================================================================
+    // Toast Helper
+    // =========================================================================
+    const toast = document.getElementById('toast');
+    const toastMsg = document.getElementById('toast-msg');
+    let toastTimer;
+
+    function showToast(message) {
+      toastMsg.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
+    }
+
+    // =========================================================================
+    // Product Modal State & Logic
+    // =========================================================================
+    const modal = document.getElementById('product-modal');
+    let activeProduct = null;
+    let modalColor = null;
+    let modalSize = 'L';
+    let modalQty = 1;
+    let modalView = 'front';
+
+    function updateModalImage() {
+      if (!activeProduct) return;
+      const type = activeProduct.category === 'hoodies' ? 'hoodie' : 'crewneck';
+      document.getElementById('modal-image').innerHTML = createGarmentSVG({
+        type,
+        view: modalView,
+        color: modalColor.hex,
+        bg: activeProduct.bg,
+        label: activeProduct.label,
+      });
+
+      const btnFront = document.getElementById('modal-view-front');
+      const btnBack = document.getElementById('modal-view-back');
+      if (modalView === 'front') {
+        btnFront.className = 'px-3.5 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-olive-deep text-beige-light transition-all';
+        btnBack.className = 'px-3.5 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-beige-light/85 text-olive-deep border border-olive/15 transition-all';
+      } else {
+        btnBack.className = 'px-3.5 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-olive-deep text-beige-light transition-all';
+        btnFront.className = 'px-3.5 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-beige-light/85 text-olive-deep border border-olive/15 transition-all';
+      }
+    }
+
+    function openProductModal(productId) {
+      const product = PRODUCTS.find(p => p.id === productId);
+      if (!product) return;
+
+      activeProduct = product;
+      modalColor = COLOR_SWATCHES.find(c => c.name === product.defaultColorName) || COLOR_SWATCHES[0];
+      modalSize = 'L';
+      modalQty = 1;
+      modalView = 'front';
+
+      document.getElementById('modal-category').textContent = product.categoryLabel;
+      document.getElementById('modal-name').textContent = product.name;
+      document.getElementById('modal-price').textContent = `${product.price.toLocaleString()} EGP`;
+      document.getElementById('modal-desc').textContent = product.desc;
+      document.getElementById('selected-color-label').textContent = modalColor.name;
+      document.getElementById('modal-qty-value').textContent = modalQty;
+
+      // Render color swatches
+      const colorsEl = document.getElementById('modal-colors');
+      colorsEl.innerHTML = COLOR_SWATCHES.map(swatch => `
+        <button
+          type="button"
+          data-color-name="${swatch.name}"
+          class="w-9 h-9 rounded-full border-2 transition-all flex items-center justify-center ${swatch.name === modalColor.name ? 'border-olive-deep scale-110' : 'border-olive/20'}"
+          title="${swatch.name}"
+        >
+          <span class="w-6 h-6 rounded-full" style="background-color: ${swatch.hex}; border: 1px solid rgba(0,0,0,0.08)"></span>
+        </button>
+      `).join('');
+
+      colorsEl.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          modalColor = COLOR_SWATCHES.find(c => c.name === btn.dataset.colorName);
+          document.getElementById('selected-color-label').textContent = modalColor.name;
+          colorsEl.querySelectorAll('button').forEach(b => {
+            const selected = b.dataset.colorName === modalColor.name;
+            b.classList.toggle('border-olive-deep', selected);
+            b.classList.toggle('scale-110', selected);
+            b.classList.toggle('border-olive/20', !selected);
+          });
+          updateModalImage();
+        });
+      });
+
+      // Render size buttons
+      const sizesEl = document.getElementById('modal-sizes');
+      sizesEl.innerHTML = SIZES.map(sz => `
+        <button
+          type="button"
+          data-size="${sz}"
+          class="py-2.5 rounded-xl text-xs font-bold border transition-all ${sz === modalSize ? 'bg-olive-deep text-beige-light border-olive-deep' : 'bg-beige text-olive-deep border-olive/20 hover:border-olive-deep'}"
+        >
+          ${sz}
+        </button>
+      `).join('');
+
+      sizesEl.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          modalSize = btn.dataset.size;
+          sizesEl.querySelectorAll('button').forEach(b => {
+            const active = b.dataset.size === modalSize;
+            b.className = active
+              ? 'py-2.5 rounded-xl text-xs font-bold border transition-all bg-olive-deep text-beige-light border-olive-deep'
+              : 'py-2.5 rounded-xl text-xs font-bold border transition-all bg-beige text-olive-deep border-olive/20 hover:border-olive-deep';
+          });
+        });
+      });
+
+      updateModalImage();
+      modal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeProductModal() {
+      modal.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    document.querySelectorAll('.product-card').forEach(card => {
+      card.addEventListener('click', () => openProductModal(card.dataset.productId));
+    });
+
+    document.getElementById('close-modal-btn').addEventListener('click', closeProductModal);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeProductModal();
+    });
+
+    document.getElementById('modal-view-front').addEventListener('click', () => {
+      modalView = 'front';
+      updateModalImage();
+    });
+    document.getElementById('modal-view-back').addEventListener('click', () => {
+      modalView = 'back';
+      updateModalImage();
+    });
+
+    document.getElementById('modal-qty-minus').addEventListener('click', () => {
+      if (modalQty > 1) {
+        modalQty--;
+        document.getElementById('modal-qty-value').textContent = modalQty;
+      }
+    });
+    document.getElementById('modal-qty-plus').addEventListener('click', () => {
+      modalQty++;
+      document.getElementById('modal-qty-value').textContent = modalQty;
+    });
+
+    // =========================================================================
+    // Cart & In-Site Checkout State
+    // =========================================================================
+    let cart = [];
+
+    const cartDrawer = document.getElementById('cart-drawer');
+    const cartView = document.getElementById('cart-view');
+    const checkoutView = document.getElementById('checkout-view');
+    const confirmationView = document.getElementById('confirmation-view');
+    const drawerTitle = document.getElementById('drawer-title');
+
+    function showDrawerStep(step) {
+      cartView.classList.toggle('hidden', step !== 'cart');
+      checkoutView.classList.toggle('hidden', step !== 'checkout');
+      confirmationView.classList.toggle('hidden', step !== 'confirm');
+
+      if (step === 'cart') drawerTitle.textContent = 'Your Cart';
+      if (step === 'checkout') drawerTitle.textContent = 'Checkout';
+      if (step === 'confirm') drawerTitle.textContent = 'Confirmed';
+    }
+
+    function openCartDrawer() {
+      showDrawerStep('cart');
+      renderCart();
+      cartDrawer.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeCartDrawer() {
+      cartDrawer.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('open-cart-btn').addEventListener('click', openCartDrawer);
+    document.getElementById('close-cart-btn').addEventListener('click', closeCartDrawer);
+    cartDrawer.addEventListener('click', (e) => {
+      if (e.target === cartDrawer) closeCartDrawer();
+    });
+
+    function getCartTotals() {
+      const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const shipping = cart.length > 0 ? SHIPPING_FEE : 0;
+      const total = subtotal + shipping;
+      const count = cart.reduce((sum, item) => sum + item.qty, 0);
+      return { subtotal, shipping, total, count };
+    }
+
+    function renderCart() {
+      const { subtotal, shipping, total, count } = getCartTotals();
+      document.getElementById('cart-badge').textContent = count;
+      document.getElementById('drawer-count').textContent = count;
+      document.getElementById('cart-subtotal').textContent = `${subtotal.toLocaleString()} EGP`;
+      document.getElementById('cart-shipping').textContent = `${shipping.toLocaleString()} EGP`;
+      document.getElementById('cart-total').textContent = `${total.toLocaleString()} EGP`;
+      document.getElementById('checkout-total').textContent = `${total.toLocaleString()} EGP`;
+
+      const listEl = document.getElementById('cart-items-list');
+      const checkoutBtn = document.getElementById('proceed-checkout-btn');
+
+      if (cart.length === 0) {
+        checkoutBtn.disabled = true;
+        listEl.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-12 space-y-3">
+            <div class="w-14 h-14 rounded-full bg-beige-sand flex items-center justify-center text-olive-muted">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+              </svg>
+            </div>
+            <p class="font-display font-bold text-olive-deep">Your cart is empty</p>
+            <p class="text-xs text-olive-muted max-w-[220px]">Explore our winter hoodies &amp; crewnecks to add pieces.</p>
+          </div>
+        `;
+        return;
+      }
+
+      checkoutBtn.disabled = false;
+      listEl.innerHTML = cart.map((item, idx) => `
+        <div class="flex gap-4 p-3 rounded-2xl bg-beige border border-olive/12">
+          <div class="w-20 h-24 rounded-xl overflow-hidden shrink-0 bg-beige-sand border border-olive/10">
+            ${createGarmentSVG({ type: item.type, view: 'front', color: item.colorHex, bg: '#E9E2D4', label: '' })}
+          </div>
+          <div class="flex-1 flex flex-col justify-between min-w-0">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <p class="font-display text-sm font-bold text-olive-deep truncate">${item.name}</p>
+                <p class="text-[11px] text-olive-muted mt-0.5">${item.colorName} &bull; Size ${item.size}</p>
+              </div>
+              <button data-remove-idx="${idx}" aria-label="Remove item" class="text-olive-muted hover:text-olive-deep text-xs font-bold px-1">✕</button>
+            </div>
+            <div class="flex items-center justify-between pt-2">
+              <div class="flex items-center gap-2 bg-beige-light rounded-full px-1.5 py-0.5 border border-olive/15">
+                <button data-dec-idx="${idx}" class="w-6 h-6 rounded-full text-xs font-bold hover:bg-beige-sand">−</button>
+                <span class="text-xs font-bold w-4 text-center">${item.qty}</span>
+                <button data-inc-idx="${idx}" class="w-6 h-6 rounded-full text-xs font-bold hover:bg-beige-sand">+</button>
+              </div>
+              <span class="font-display text-sm font-bold text-olive-deep">${(item.price * item.qty).toLocaleString()} EGP</span>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      listEl.querySelectorAll('[data-remove-idx]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          cart.splice(Number(btn.dataset.removeIdx), 1);
+          renderCart();
+        });
+      });
+
+      listEl.querySelectorAll('[data-dec-idx]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const i = Number(btn.dataset.decIdx);
+          if (cart[i].qty > 1) cart[i].qty--;
+          else cart.splice(i, 1);
+          renderCart();
+        });
+      });
+
+      listEl.querySelectorAll('[data-inc-idx]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          cart[Number(btn.dataset.incIdx)].qty++;
+          renderCart();
+        });
+      });
+    }
+
+    document.getElementById('modal-add-to-cart').addEventListener('click', () => {
+      if (!activeProduct) return;
+      const existing = cart.find(
+        item => item.id === activeProduct.id && item.size === modalSize && item.colorName === modalColor.name
+      );
+
+      if (existing) {
+        existing.qty += modalQty;
+      } else {
+        cart.push({
+          id: activeProduct.id,
+          name: activeProduct.name,
+          price: activeProduct.price,
+          type: activeProduct.category === 'hoodies' ? 'hoodie' : 'crewneck',
+          colorName: modalColor.name,
+          colorHex: modalColor.hex,
+          size: modalSize,
+          qty: modalQty,
+        });
+      }
+
+      renderCart();
+      closeProductModal();
+      showToast(`${activeProduct.name} added to cart`);
+    });
+
+    // Checkout Navigation
+    document.getElementById('proceed-checkout-btn').addEventListener('click', () => {
+      if (cart.length === 0) return;
+      showDrawerStep('checkout');
+    });
+
+    document.getElementById('back-to-cart-btn').addEventListener('click', () => {
+      showDrawerStep('cart');
+    });
+
+    document.getElementById('checkout-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('chk-name').value.trim();
+      const gov = document.getElementById('chk-gov').value;
+      const payment = document.querySelector('input[name="payment"]:checked').value;
+      const orderNum = `#SHD-${Math.floor(1000 + Math.random() * 9000)}`;
+
+      document.getElementById('confirm-order-id').textContent = orderNum;
+      document.getElementById('confirm-summary').innerHTML = `
+        Thanks <strong>${name}</strong>! Your order to <strong>${gov}</strong> via <strong>${payment}</strong> is confirmed. We will contact you shortly for delivery.
+      `;
+
+      cart = [];
+      renderCart();
+      e.target.reset();
+      showDrawerStep('confirm');
+    });
+
+    document.getElementById('continue-shopping-btn').addEventListener('click', () => {
+      closeCartDrawer();
+    });
+
+    // Close on Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeProductModal();
+        closeCartDrawer();
+      }
+    });
+
+    // Initial render
+    renderCart();
+  </script>
+</body>
+</html>
