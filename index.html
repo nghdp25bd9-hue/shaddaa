@@ -1426,5 +1426,126 @@
     // Initial render
     renderCart();
   </script>
+
+<script>
+(() => {
+  const WHATSAPP_NUMBER = "201557797362";
+
+  const SHADDA_PRICES = {
+    obsidian: 650,
+    burgundy: 650,
+    white: 650,
+    jetcrew: 600,
+    whitecrew: 600
+  };
+
+  function resolveItemPrice(item) {
+    const key = String(item.id || item.slug || item.name || "").toLowerCase();
+    for (const [k, price] of Object.entries(SHADDA_PRICES)) {
+      if (key.includes(k)) return price;
+    }
+    const num = Number(item.price);
+    return Number.isFinite(num) && num > 0 ? num : 600;
+  }
+
+  function getCurrentCart() {
+    if (Array.isArray(window.cart) && window.cart.length) return window.cart;
+    try {
+      const saved = JSON.parse(localStorage.getItem("shadda_cart") || localStorage.getItem("cart") || "[]");
+      if (Array.isArray(saved) && saved.length) return saved;
+    } catch (_) {}
+    return [];
+  }
+
+  function collectCustomerData(form) {
+    const val = (selectors) => {
+      for (const sel of selectors) {
+        const el = (form && form.querySelector(sel)) || document.querySelector(sel);
+        if (el && String(el.value || "").trim()) return String(el.value).trim();
+      }
+      return "";
+    };
+    return {
+      name: val(["#custName", "#customer-name", "#checkout-name", 'input[name*="name" i]']),
+      phone: val(["#custPhone", "#customer-phone", "#checkout-phone", 'input[type="tel"]', 'input[name*="phone" i]']),
+      address: val(["#custAddress", "#customer-address", "#checkout-address", 'textarea[name*="address" i]', 'input[name*="address" i]']),
+      payment: val(["#custPayment", "#payment-method", 'select[name*="payment" i]', 'input[name*="payment" i]:checked']) || "Cash on Delivery / InstaPay"
+    };
+  }
+
+  function buildWhatsAppOrderUrl(customer, items) {
+    let total = 0;
+    const lines = [
+      "*طلب جديد — shadda (شدة)*",
+      "------------------------"
+    ];
+
+    items.forEach((item, idx) => {
+      const qty = Math.max(1, Number(item.qty || item.quantity || 1));
+      const unitPrice = resolveItemPrice(item);
+      const lineTotal = unitPrice * qty;
+      total += lineTotal;
+      const size = item.size ? ` | مقاس: ${item.size}` : "";
+      const color = item.color ? ` | لون: ${item.color}` : "";
+      lines.push(`${idx + 1}. ${item.name || item.id || "Piece"}${size}${color} | عدد: ${qty} | ${lineTotal} EGP`);
+    });
+
+    lines.push("------------------------");
+    lines.push(`*الإجمالي:* ${total} EGP`);
+    if (customer.name) lines.push(`*الاسم:* ${customer.name}`);
+    if (customer.phone) lines.push(`*الموبايل:* ${customer.phone}`);
+    if (customer.address) lines.push(`*المحافظة/العنوان:* ${customer.address}`);
+    lines.push(`*الدفع:* ${customer.payment}`);
+
+    return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
+  }
+
+  function patchProductsPrices() {
+    const list = window.PRODUCTS || window.products;
+    if (!Array.isArray(list)) return;
+    list.forEach((p) => {
+      if (!p) return;
+      p.price = resolveItemPrice(p);
+    });
+  }
+
+  patchProductsPrices();
+
+  document.addEventListener("submit", (e) => {
+    const form = e.target;
+    if (!(form instanceof HTMLFormElement)) return;
+    const marker = (form.id + " " + form.className + " " + form.innerHTML).toLowerCase();
+    if (!marker.includes("checkout") && !marker.includes("order") && !marker.includes("cart")) return;
+
+    const items = getCurrentCart();
+    if (!items.length) return;
+
+    const customer = collectCustomerData(form);
+    const waUrl = buildWhatsAppOrderUrl(customer, items);
+
+    window.open(waUrl, "_blank", "noopener,noreferrer");
+
+    if (typeof window.showDrawerStep === "function") {
+      try { window.showDrawerStep("confirm"); } catch (_) {}
+    }
+
+    if (Array.isArray(window.cart)) window.cart.length = 0;
+    localStorage.removeItem("shadda_cart");
+    localStorage.removeItem("cart");
+    if (typeof window.renderCart === "function") {
+      try { window.renderCart(); } catch (_) {}
+    }
+  }, true);
+
+  window.sendShaddaOrderToWhatsApp = () => {
+    const items = getCurrentCart();
+    if (!items.length) return;
+    const customer = collectCustomerData(document.querySelector("form"));
+    window.open(buildWhatsAppOrderUrl(customer, items), "_blank", "noopener,noreferrer");
+  };
+})();
+</script>
+
+  
 </body>
 </html>
